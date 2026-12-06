@@ -244,6 +244,13 @@
         "description": "RemixWarp Project",
         "role": "Editor",
         "mimeType": "application/x.remixwarp.rj"
+      },
+      {
+        "ext": "rj2",
+        "name": "RemixWarp XML Project",
+        "description": "RemixWarp Project (XML blocks)",
+        "role": "Editor",
+        "mimeType": "application/x.remixwarp.rj2"
       }
     ]
   },

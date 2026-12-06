@@ -32,7 +32,7 @@ let mountedOnce = false;
  * @returns {string}
  */
 const getDefaultProjectTitle = (filename) => {
-  const match = filename.match(/([^/\\]+)\.(?:sb[23]?|rj)$/i);
+  const match = filename.match(/([^/\\]+)\.(?:sb[23]?|rj2?)$/i);
   if (!match) return filename;
   return match[1];
 };
@@ -161,14 +161,17 @@ const DesktopHOC = function (WrappedComponent) {
         const {name, type, data} = await EditorPreload.getFile(id);
 
         if (isRJFilename(name)) {
-          // .rj 是 RemixWarp 的分片式作品格式（zip + manifest.json + 多个分片 json），
+          // .rj / .rj2 是 RemixWarp 的分片式作品格式（zip + manifest.json + 多个分片），
           // 必须用专用反序列化器装载。若直接交给 vm.loadProject，它会被当成 sb3 zip
           // 去找 project.json，从而报
           // "Failed to unzip and extract project.json ... missing project or sprite json"。
           // Web 端「通过编辑器打开」走 sb-file-uploader-hoc.jsx，那里做了同样的判断，
           // 所以只有双击/命令行这类走本文件的路径才会踩到。
-          const {loadRJIntoVM} = await import('scratch-gui/src/lib/rj/deserialize.js');
-          await loadRJIntoVM(this.props.vm, data);
+          // loadRJIntoVMProgressive 内部按 manifest.format 自动区分：
+          //   .rj  = JSON 分片（Worker 并行读取）；
+          //   .rj2 = XML 分片（主线程 DOMParser 还原成积木）。
+          const {loadRJIntoVMProgressive} = await import('scratch-gui/src/lib/rj/rj-lazy-loader.js');
+          await loadRJIntoVMProgressive(this.props.vm, data);
         } else {
           await this.props.vm.loadProject(data);
         }

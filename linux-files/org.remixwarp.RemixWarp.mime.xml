@@ -20,4 +20,18 @@
     <acronym>SB</acronym>
     <generic-icon name="org.remixwarp.RemixWarp" />
   </mime-type>
+  <mime-type type="application/x.remixwarp.rj">
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.rj" />
+    <comment>RemixWarp Project</comment>
+    <acronym>RJ</acronym>
+    <generic-icon name="org.remixwarp.RemixWarp" />
+  </mime-type>
+  <mime-type type="application/x.remixwarp.rj2">
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.rj2" />
+    <comment>RemixWarp Project (XML blocks)</comment>
+    <acronym>RJ2</acronym>
+    <generic-icon name="org.remixwarp.RemixWarp" />
+  </mime-type>
 </mime-info>
