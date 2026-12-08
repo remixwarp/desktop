@@ -2,6 +2,12 @@ This document is the authoritative source for TurboWarp's changelogs. Everything
 
 Prefix notes with "Windows:", "macOS:", or "Linux:" as needed. Do not use **formatting** or [links](https://rw-desktop.pages.dev/docs/).
 
+# 1.2.5 (2026-12-08)
+- Open a project file with RemixWarp now shows the matching format file icon (OCB / SB3 / SB2 / SB / RJ2 / RJ) instead of the editor icon
+- Add desktop support for opening and converting .ocb project packages
+- Add .ocb save-as, open, in-editor and single-page compatibility conversion with full 8-language translations
+- Fix OCB import: stage detection, block chains, dropdown fields and empty costume placeholders
+
 # 1.0.3 (2026-08-21)
 - Fix: Microsoft Store packaging rejected because publisher display name did not match. Now uses 笑小朗.
 - Fix: remove Bilup Git entry from the version control window.

@@ -24,6 +24,7 @@ import {
 import {WrappedFileHandle} from './filesystem-api.js';
 import {setStrings} from '../prompt/prompt.js';
 import {isRJFilename} from 'scratch-gui/src/lib/rj/constants.js';
+import {isOCBFilename} from 'scratch-gui/src/lib/ocb/ocb-constants.js';
 
 let mountedOnce = false;
 
@@ -32,7 +33,7 @@ let mountedOnce = false;
  * @returns {string}
  */
 const getDefaultProjectTitle = (filename) => {
-  const match = filename.match(/([^/\\]+)\.(?:sb[23]?|rj2?)$/i);
+  const match = filename.match(/([^/\\]+)\.(?:sb[23]?|rj2?|ocb)$/i);
   if (!match) return filename;
   return match[1];
 };
@@ -172,6 +173,13 @@ const DesktopHOC = function (WrappedComponent) {
           //   .rj2 = XML 分片（主线程 DOMParser 还原成积木）。
           const {loadRJIntoVMProgressive} = await import('scratch-gui/src/lib/rj/rj-lazy-loader.js');
           await loadRJIntoVMProgressive(this.props.vm, data);
+        } else if (isOCBFilename(name)) {
+          // .ocb 是 OcbEditor 原生作品包（zip + project.json + Sprite/Code/*.json），
+          // 不能直接交给 vm.loadProject（会当成 sb3 去找 project.json 后结构不匹配而报错）。
+          // loadOCBIntoVM 内部解包 → 积木四层映射 → 标准 sb3 → vm.loadProject，
+          // 与 Web 端 sb-file-uploader-hoc.jsx 的 .ocb 分支走同一套转换。
+          const {loadOCBIntoVM} = await import('scratch-gui/src/lib/ocb/index.js');
+          await loadOCBIntoVM(this.props.vm, data);
         } else {
           await this.props.vm.loadProject(data);
         }
@@ -185,7 +193,7 @@ const DesktopHOC = function (WrappedComponent) {
           });
         }
 
-        if (type === 'file' && name.endsWith('.sb3')) {
+        if (type === 'file' && (name.endsWith('.sb3') || isOCBFilename(name))) {
           this.props.onSetFileHandle(new WrappedFileHandle(id, name));
         }
       })().catch(error => {

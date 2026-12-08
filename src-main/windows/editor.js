@@ -373,7 +373,7 @@ class EditorWindow extends ProjectRunningWindow {
         filters: [
           {
             name: 'Project',
-            extensions: ['sb3', 'sb2', 'sb', 'rj', 'rj2'],
+            extensions: ['sb3', 'sb2', 'sb', 'rj', 'rj2', 'ocb'],
           }
         ]
       });

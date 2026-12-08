@@ -1,7 +1,7 @@
 {
   "name": "remixwarp-desktop",
   "description": "TurboWarp mod with Chinese translations and live collaboration.",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "license": "GPL-3.0",
   "author": {
     "email": "support@remixwarp.org",
@@ -222,6 +222,7 @@
         "name": "Scratch 3 Project",
         "description": "Scratch 3 Project",
         "role": "Editor",
+        "icon": "sb3.ico",
         "mimeType": "application/x.scratch.sb3"
       },
       {
@@ -229,6 +230,7 @@
         "name": "Scratch 2 Project",
         "description": "Scratch 2 Project",
         "role": "Editor",
+        "icon": "sb2.ico",
         "mimeType": "application/x.scratch.sb2"
       },
       {
@@ -236,6 +238,7 @@
         "name": "Scratch 1 Project",
         "description": "Scratch 1 Project",
         "role": "Editor",
+        "icon": "sb.ico",
         "mimeType": "application/x.scratch.sb"
       },
       {
@@ -243,6 +246,7 @@
         "name": "RemixWarp Project",
         "description": "RemixWarp Project",
         "role": "Editor",
+        "icon": "rj.ico",
         "mimeType": "application/x.remixwarp.rj"
       },
       {
@@ -250,7 +254,16 @@
         "name": "RemixWarp XML Project",
         "description": "RemixWarp Project (XML blocks)",
         "role": "Editor",
+        "icon": "rj2.ico",
         "mimeType": "application/x.remixwarp.rj2"
+      },
+      {
+        "ext": "ocb",
+        "name": "OcbEditor Project",
+        "description": "OcbEditor Project (.ocb)",
+        "role": "Editor",
+        "icon": "ocb.ico",
+        "mimeType": "application/x.ocbeditor.ocb"
       }
     ]
   },

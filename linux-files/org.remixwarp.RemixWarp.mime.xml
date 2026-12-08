@@ -5,33 +5,40 @@
     <glob pattern="*.sb3" />
     <comment>Scratch 3 Project</comment>
     <acronym>SB3</acronym>
-    <generic-icon name="org.remixwarp.RemixWarp" />
+    <icon name="remixwarp-sb3" />
   </mime-type>
   <mime-type type="application/x.scratch.sb2">
     <sub-class-of type="application/zip"/>
     <glob pattern="*.sb2" />
     <comment>Scratch 2 Project</comment>
     <acronym>SB2</acronym>
-    <generic-icon name="org.remixwarp.RemixWarp" />
+    <icon name="remixwarp-sb2" />
   </mime-type>
   <mime-type type="application/x.scratch.sb">
     <glob pattern="*.sb" />
     <comment>Scratch 1 Project</comment>
     <acronym>SB</acronym>
-    <generic-icon name="org.remixwarp.RemixWarp" />
+    <icon name="remixwarp-sb" />
   </mime-type>
   <mime-type type="application/x.remixwarp.rj">
     <sub-class-of type="application/zip"/>
     <glob pattern="*.rj" />
     <comment>RemixWarp Project</comment>
     <acronym>RJ</acronym>
-    <generic-icon name="org.remixwarp.RemixWarp" />
+    <icon name="remixwarp-rj" />
   </mime-type>
   <mime-type type="application/x.remixwarp.rj2">
     <sub-class-of type="application/zip"/>
     <glob pattern="*.rj2" />
     <comment>RemixWarp Project (XML blocks)</comment>
     <acronym>RJ2</acronym>
-    <generic-icon name="org.remixwarp.RemixWarp" />
+    <icon name="remixwarp-rj2" />
+  </mime-type>
+  <mime-type type="application/x.ocbeditor.ocb">
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.ocb" />
+    <comment>OcbEditor Project</comment>
+    <acronym>OCB</acronym>
+    <icon name="remixwarp-ocb" />
   </mime-type>
 </mime-info>

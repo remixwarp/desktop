@@ -7,6 +7,6 @@ Type=Application
 Icon=org.remixwarp.RemixWarp
 StartupWMClass=remixwarp-desktop
 Comment=RemixWarp is a TurboWarp mod with total Chinese translations and live collaboration.
-MimeType=application/x.scratch.sb3;application/x.scratch.sb2;application/x.scratch.sb;
+MimeType=application/x.scratch.sb3;application/x.scratch.sb2;application/x.scratch.sb;application/x.remixwarp.rj;application/x.remixwarp.rj2;application/x.ocbeditor.ocb;
 Categories=Development;
 Keywords=scratch;

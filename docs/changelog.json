@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.2.5",
+    "date": "2026-12-08",
+    "notes": [
+      "Open project files with RemixWarp now shows the matching format icon (OCB / SB3 / SB2 / SB / RJ2 / RJ) instead of the editor icon",
+      "Add desktop support for opening and converting .ocb project packages",
+      "Add .ocb save-as, open, in-editor and single-page compatibility conversion with full 8-language translations",
+      "Fix OCB import: stage detection, block chains, dropdown fields and empty costume placeholders"
+    ]
+  },
+  {
     "version": "2.0.2",
     "date": "2026-08-15",
     "notes": [
