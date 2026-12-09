@@ -91,9 +91,7 @@ jobs:
     # GitHub 托管 macos-latest runner 容量紧张：4 个 target 全部并发排队时，
     # 只有 1 个能分配到 runner，其余排队约 30 分钟后被平台自动 cancelled
     # （v1.2.5 首次构建即因此丢失 3 个 dmg）。改为串行执行，保证同一时刻
-    # 只有一个 Mac job 排队，避免相互饿死；retries 对偶发取消/失败兜底。
-    retries: 2
-    timeout-minutes: 60
+    # 只有一个 Mac job 排队，避免相互饿死。
     strategy:
       fail-fast: false
       max-parallel: 1
