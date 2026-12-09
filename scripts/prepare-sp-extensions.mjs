@@ -110,7 +110,15 @@ const buildSPOfflineFiles = async () => {
 
   const metadataPath = 'Gallery Files/Extension-Keys.json';
   console.log(`${createFetchLogPrefix('SharkPools', 'required', 1, 1)} Fetching ${metadataPath}`);
-  const metadataBuffer = await fetchSPFile(metadataPath, true);
+  // 该扩展源（Vercel 托管）可能因欠费/暂停返回 402，或暂时不可达。SharkPools 是可选第三方
+  // 扩展源，元数据下载失败不应中断整个离线端构建（编辑器与其余扩展照常打包）——降级为空缓存。
+  let metadataBuffer;
+  try {
+    metadataBuffer = await fetchSPFile(metadataPath, true);
+  } catch (error) {
+    console.warn(`[SharkPools] Metadata unavailable (${error.message}); skipping SharkPools extension cache.`);
+    metadataBuffer = Buffer.from(JSON.stringify({extensions: []}), 'utf-8');
+  }
   await writeCompressed(tempDirectory, metadataPath, metadataBuffer);
   console.log('[SharkPools] Saved original metadata');
 
