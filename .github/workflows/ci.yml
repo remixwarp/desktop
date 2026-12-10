@@ -88,6 +88,10 @@ jobs:
           retention-days: 15
 
   package-mac:
+    # 暂时禁用：GitHub 托管 macos-latest runner 长期无法分配（runner=0，
+    # 排队后被平台自动取消），会把整个 CI 判定为失败。有可用 macOS runner
+    # 时把下面的 if 改成 true 即可恢复 Mac 构建。
+    if: ${{ false }}
     needs: build
     runs-on: macos-latest
     strategy:
