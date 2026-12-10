@@ -85,6 +85,11 @@ jobs:
           name: linux-${{ matrix.format }}-${{ matrix.arch }}
           path: dist/*
   package-mac:
+    # 暂时禁用：GitHub 托管 macos-latest runner 长期无法分配（runner=0，
+    # 排队约 15-30 分钟后被平台自动取消），会把整个 Release 判定为失败，
+    # 导致发行版无法生成、下载页拿不到新版本。有可用 macOS runner 时把
+    # 下面的 if 改成 true 即可恢复 Mac 打包。
+    if: ${{ false }}
     needs: build
     runs-on: macos-latest
     continue-on-error: ${{ matrix.experimental == true }}
@@ -262,7 +267,7 @@ jobs:
           path: dist/*.apk
           retention-days: 1
   publish:
-    needs: [package-linux, package-mac, package-windows, package-android]
+    needs: [package-linux, package-windows, package-android]
     # macOS 老平台任务可能因 GitHub 托管机容量不足被取消，不应阻塞其余产物发布
     if: ${{ always() && needs.package-linux.result == 'success' && needs.package-windows.result == 'success' && needs.package-android.result == 'success' }}
     runs-on: ubuntu-latest
