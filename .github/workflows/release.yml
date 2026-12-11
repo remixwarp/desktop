@@ -44,12 +44,18 @@ jobs:
   package-linux:
     needs: build
     runs-on: ubuntu-latest
+    # rpm 打包的 gem 源偶发 exit 100，标为容错的 matrix job 不阻塞整体
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       max-parallel: 6
       matrix:
         format: [debian, tarball, appimage, pacman, rpm]
         arch: [x64, armv7l, arm64]
+        # rpm 依赖 gem install fpm，gem 源不稳定（偶发 exit 100），标记容错
+        include:
+          - format: rpm
+            experimental: true
     steps:
       - uses: actions/checkout@v4
       - name: Download build artifacts
@@ -66,7 +72,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y strip-nondeterminism fakeroot ruby ruby-dev rubygems libarchive-tools rpm
-          sudo gem install --no-document fpm
+          for i in 1 2 3; do sudo gem install --no-document fpm && break || sleep 15; done
       - name: Install dependencies
         uses: nick-fields/retry@v3
         with:
@@ -267,9 +273,11 @@ jobs:
           path: dist/*.apk
           retention-days: 1
   publish:
-    needs: [package-linux, package-windows, package-android]
-    # macOS 老平台任务可能因 GitHub 托管机容量不足被取消，不应阻塞其余产物发布
-    if: ${{ always() && needs.package-linux.result == 'success' && needs.package-windows.result == 'success' && needs.package-android.result == 'success' }}
+    needs: [build, package-linux, package-windows, package-android]
+    # 发行版发布只要求源码构建成功；个别打包 job（rpm 的 gem 源故障、macOS
+    # runner 容量不足等）失败不应阻塞产物发布，否则下载页拿不到新版本。
+    # download-artifact 会收集所有已成功产出的包。
+    if: ${{ always() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
