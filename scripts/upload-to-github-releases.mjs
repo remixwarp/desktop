@@ -98,22 +98,32 @@ const createRelease = async (owner, repo, tagName) => {
  * @returns {Promise<string>} GitHub release ID
  */
 const getReleaseForTag = async (owner, repo, tagName) => {
-    for (let attempt = 0; attempt < 10; attempt++) {
-        const releases = await getRecentReleases(owner, repo);
-
-        for (const release of releases) {
-            if (release.tag_name === tagName) {
-                return release.id;
+    const releases = await getRecentReleases(owner, repo);
+    for (const release of releases) {
+        if (release.tag_name === tagName) {
+            // Re-release safety ( permanent fix for HTTP 422 ):
+            // When re-tagging the same version, delete the stale release and
+            // ALL its assets first, then create a fresh one below. GitHub
+            // normalizes some filename variants (e.g. space vs dot) as the
+            // same asset name, so per-asset delete-by-exact-name can miss them
+            // and the upload returns 422 "already exists". Deleting the whole
+            // release removes every asset deterministically.
+            console.log(`Deleting stale release ${release.id} for ${tagName} before republishing...`);
+            const del = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/${release.id}`, {
+                method: 'DELETE',
+                headers: githubHeaders
+            });
+            if (!del.ok && del.status !== 404) {
+                console.warn(`Could not delete stale release ${release.id}: HTTP ${del.status}`);
             }
+            break;
         }
-
-        // The release does not exist yet. Create it so assets can be uploaded
-        // to it instead of failing after a long polling timeout.
-        const release = await createRelease(owner, repo, tagName);
-        return release.id;
     }
 
-    throw new Error('Could not find release');
+    // Create a brand new release (draft:false, no leftover assets) so uploads
+    // never collide with a previous attempt.
+    const release = await createRelease(owner, repo, tagName);
+    return release.id;
 };
 
 /**
